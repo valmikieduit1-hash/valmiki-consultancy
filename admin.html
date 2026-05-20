@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valmiki Group - Admin Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin-styles.css">
+</head>
+<body>
+<!-- Admin Login -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <img src="logo.png" alt="Valmiki Group" class="login-logo">
+    <h2>Admin Panel</h2>
+    <p>Enter your credentials to manage the website</p>
+    <form id="loginForm">
+      <div class="form-group"><label>Username</label><input type="text" id="loginUser" value="admin" required></div>
+      <div class="form-group"><label>Password</label><input type="password" id="loginPass" placeholder="Enter password" required></div>
+      <button type="submit" class="btn-primary">Sign In</button>
+      <p class="login-hint">Default: admin / valmiki2025</p>
+    </form>
+  </div>
+</div>
+
+<!-- Admin Dashboard -->
+<div id="adminDashboard" class="admin-dashboard" style="display:none;">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <img src="logo.png" alt="Valmiki Group" class="sidebar-logo">
+      <span class="sidebar-badge">CMS</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-panel="dashboard"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg> Dashboard</a>
+      <a href="#" class="nav-item" data-panel="hero"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg> Hero Section</a>
+      <a href="#" class="nav-item" data-panel="services"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg> Services</a>
+      <a href="#" class="nav-item" data-panel="countries"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg> Countries</a>
+      <a href="#" class="nav-item" data-panel="testimonials"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg> Testimonials</a>
+      <a href="#" class="nav-item" data-panel="events"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Events</a>
+      <a href="#" class="nav-item" data-panel="blog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> Blog Posts</a>
+      <a href="#" class="nav-item" data-panel="pages"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg> Page Content</a>
+      <a href="#" class="nav-item" data-panel="media"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg> Media Library</a>
+      <a href="#" class="nav-item" data-panel="contact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 11.04 11.04 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 11.04 11.04 0 002.81.7A2 2 0 0122 16.92z"/></svg> Contact Info</a>
+      <a href="#" class="nav-item" data-panel="seo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg> SEO Settings</a>
+      <a href="#" class="nav-item" data-panel="settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button onclick="exportAllData()" class="btn-export">Export Data (JSON)</button>
+      <button onclick="location.href='index.html'" class="btn-preview">View Website</button>
+      <button onclick="logout()" class="btn-logout">Logout</button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-main">
+    <header class="admin-header">
+      <div class="header-left">
+        <button class="mobile-menu-btn" onclick="document.querySelector('.sidebar').classList.toggle('open')">&#9776;</button>
+        <h1 id="panelTitle">Dashboard</h1>
+      </div>
+      <div class="header-right">
+        <button onclick="saveAllContent()" class="btn-save">Save All Changes</button>
+        <div class="admin-user">Admin</div>
+      </div>
+    </header>
+
+    <!-- PANELS -->
+    <div class="panel-container">
+
+      <!-- Dashboard Panel -->
+      <div id="panel-dashboard" class="panel active">
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-icon blue">&#128218;</div><div><div class="stat-val">17</div><div class="stat-lbl">Total Pages</div></div></div>
+          <div class="stat-card"><div class="stat-icon orange">&#127758;</div><div><div class="stat-val">10</div><div class="stat-lbl">Countries</div></div></div>
+          <div class="stat-card"><div class="stat-icon green">&#9989;</div><div><div class="stat-val">8</div><div class="stat-lbl">Services</div></div></div>
+          <div class="stat-card"><div class="stat-icon purple">&#128172;</div><div><div class="stat-val">5</div><div class="stat-lbl">Testimonials</div></div></div>
+        </div>
+        <div class="dash-grid">
+          <div class="dash-card">
+            <h3>Quick Actions</h3>
+            <div class="quick-actions">
+              <button onclick="switchPanel('hero')" class="qa-btn">Edit Hero</button>
+              <button onclick="switchPanel('services')" class="qa-btn">Edit Services</button>
+              <button onclick="switchPanel('countries')" class="qa-btn">Edit Countries</button>
+              <button onclick="switchPanel('blog')" class="qa-btn">Manage Blog</button>
+              <button onclick="switchPanel('media')" class="qa-btn">Upload Media</button>
+              <button onclick="switchPanel('seo')" class="qa-btn">SEO Settings</button>
+            </div>
+          </div>
+          <div class="dash-card">
+            <h3>How to Use This Admin Panel</h3>
+            <ul class="help-list">
+              <li>Use the sidebar to navigate between different sections</li>
+              <li>Edit text directly in the input fields and text areas</li>
+              <li>Upload images via the <strong>Media Library</strong> section</li>
+              <li>Click <strong>"Save All Changes"</strong> to save edits to browser storage</li>
+              <li>Click <strong>"Apply to Website"</strong> within each section to push changes live</li>
+              <li>Use <strong>"Export Data"</strong> to download all your edits as a backup JSON file</li>
+              <li>Use <strong>"Import Data"</strong> in Settings to restore a previous backup</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Panel -->
+      <div id="panel-hero" class="panel">
+        <div class="panel-header"><h2>Hero Section Editor</h2><button onclick="applyHeroChanges()" class="btn-apply">Apply to Website</button></div>
+        <div class="editor-grid">
+          <div class="editor-card">
+            <h3>Hero Text</h3>
+            <div class="form-group"><label>Badge Text</label><input type="text" id="heroBadge" value="Trusted by 1,00,000+ Students Worldwide"></div>
+            <div class="form-group"><label>Headline (Line 1)</label><input type="text" id="heroTitle1" value="Transform Your Future with"></div>
+            <div class="form-group"><label>Headline (Highlighted)</label><input type="text" id="heroTitle2" value="Global Education"></div>
+            <div class="form-group"><label>Headline (Line 2)</label><input type="text" id="heroTitle3" value="Opportunities"></div>
+            <div class="form-group"><label>Subheadline</label><textarea id="heroSub" rows="3">Trusted Overseas Education & Immigration Experts Since 2001. Your journey to a world-class degree starts here.</textarea></div>
+            <div class="form-group"><label>Button 1 Text</label><input type="text" id="heroBtn1" value="Book Free Counseling"></div>
+            <div class="form-group"><label>Button 2 Text</label><input type="text" id="heroBtn2" value="Explore Countries"></div>
+          </div>
+          <div class="editor-card">
+            <h3>Hero Stats</h3>
+            <div class="form-group"><label>Stat 1 Value</label><input type="text" id="heroStat1Val" value="100000"></div>
+            <div class="form-group"><label>Stat 1 Suffix</label><input type="text" id="heroStat1Suf" value="+"></div>
+            <div class="form-group"><label>Stat 1 Label</label><input type="text" id="heroStat1Lbl" value="Students Guided"></div>
+            <hr>
+            <div class="form-group"><label>Stat 2 Value</label><input type="text" id="heroStat2Val" value="350"></div>
+            <div class="form-group"><label>Stat 2 Label</label><input type="text" id="heroStat2Lbl" value="University Partners"></div>
+            <hr>
+            <div class="form-group"><label>Stat 3 Value</label><input type="text" id="heroStat3Val" value="24"></div>
+            <div class="form-group"><label>Stat 3 Label</label><input type="text" id="heroStat3Lbl" value="Years Experience"></div>
+            <hr>
+            <div class="form-group"><label>Stat 4 Value</label><input type="text" id="heroStat4Val" value="93"></div>
+            <div class="form-group"><label>Stat 4 Label</label><input type="text" id="heroStat4Lbl" value="Visa Success Rate"></div>
+          </div>
+          <div class="editor-card">
+            <h3>Hero Image</h3>
+            <div class="image-upload-area">
+              <img id="heroImagePreview" src="hero-main1.png" alt="Hero Preview" class="img-preview">
+              <input type="file" id="heroImageUpload" accept="image/*" onchange="previewImage(this,'heroImagePreview','hero-main1.png')">
+              <label for="heroImageUpload" class="upload-label">Click to change hero image</label>
+            </div>
+            <h3 style="margin-top:24px;">Logo</h3>
+            <div class="image-upload-area">
+              <img id="logoPreview" src="logo.png" alt="Logo Preview" class="img-preview" style="max-height:60px;">
+              <input type="file" id="logoUpload" accept="image/*" onchange="previewImage(this,'logoPreview','logo.png')">
+              <label for="logoUpload" class="upload-label">Click to change logo</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Services Panel -->
+      <div id="panel-services" class="panel">
+        <div class="panel-header"><h2>Services Editor</h2><button onclick="applyServicesChanges()" class="btn-apply">Apply to Website</button></div>
+        <div class="panel-desc">Edit each service card's title and description. Changes apply to the homepage services section.</div>
+        <div id="servicesEditor" class="editor-list"></div>
+        <button onclick="addService()" class="btn-add">+ Add New Service</button>
+      </div>
+
+      <!-- Countries Panel -->
+      <div id="panel-countries" class="panel">
+        <div class="panel-header"><h2>Countries Editor</h2><button onclick="applyCountriesChanges()" class="btn-apply">Apply to Website</button></div>
+        <div class="panel-desc">Edit country details shown on the homepage and individual country pages.</div>
+        <div id="countriesEditor" class="editor-list"></div>
+      </div>
+
+      <!-- Testimonials Panel -->
+      <div id="panel-testimonials" class="panel">
+        <div class="panel-header"><h2>Testimonials Editor</h2><button onclick="applyTestimonialsChanges()" class="btn-apply">Apply to Website</button></div>
+        <div id="testimonialsEditor" class="editor-list"></div>
+        <button onclick="addTestimonial()" class="btn-add">+ Add New Testimonial</button>
+      </div>
+
+      <!-- Events Panel -->
+      <div id="panel-events" class="panel">
+        <div class="panel-header"><h2>Events & Webinars</h2><button onclick="applyEventsChanges()" class="btn-apply">Apply to Website</button></div>
+        <div id="eventsEditor" class="editor-list"></div>
+        <button onclick="addEvent()" class="btn-add">+ Add New Event</button>
+      </div>
+
+      <!-- Blog Panel -->
+      <div id="panel-blog" class="panel">
+        <div class="panel-header"><h2>Blog Posts</h2><button onclick="applyBlogChanges()" class="btn-apply">Apply to Website</button></div>
+        <div id="blogEditor" class="editor-list"></div>
+        <button onclick="addBlogPost()" class="btn-add">+ Add New Blog Post</button>
+      </div>
+
+      <!-- Pages Panel -->
+      <div id="panel-pages" class="panel">
+        <div class="panel-header"><h2>Page Content Editor</h2><button onclick="applyPageChanges()" class="btn-apply">Apply to Website</button></div>
+        <div class="panel-desc">Select a page and edit its content using the rich text editor below.</div>
+        <div class="form-group">
+          <label>Select Page</label>
+          <select id="pageSelector" onchange="loadPageContent()">
+            <option value="about">About Us</option>
+            <option value="study-abroad">Study Abroad</option>
+            <option value="services">Services</option>
+            <option value="test-prep">Test Preparation</option>
+            <option value="immigration">Immigration</option>
+            <option value="success">Success Stories</option>
+            <option value="blog">Blog</option>
+            <option value="contact">Contact</option>
+            <option value="counseling">Free Counseling</option>
+            <option value="scholarships">Scholarships</option>
+            <option value="loans">Education Loans</option>
+            <option value="universities">Partner Universities</option>
+            <option value="careers">Careers</option>
+          </select>
+        </div>
+        <div class="editor-card" style="margin-top:16px;">
+          <h3>Page HTML Content</h3>
+          <p style="font-size:13px;color:#7a8399;margin-bottom:12px;">Edit the HTML content below. Use the toolbar for formatting or edit HTML directly.</p>
+          <div class="rich-toolbar">
+            <button onclick="formatDoc('bold')" title="Bold"><b>B</b></button>
+            <button onclick="formatDoc('italic')" title="Italic"><i>I</i></button>
+            <button onclick="formatDoc('insertUnorderedList')" title="Bullet List">&#8226; List</button>
+            <button onclick="formatDoc('insertOrderedList')" title="Numbered List">1. List</button>
+            <button onclick="formatDoc('createLink',prompt('Enter URL:'))" title="Link">&#128279; Link</button>
+            <button onclick="toggleHtmlView()" title="Toggle HTML">&#60;/&#62; HTML</button>
+          </div>
+          <div id="pageEditor" class="rich-editor" contenteditable="true"></div>
+          <textarea id="pageHtmlEditor" class="html-editor" style="display:none;"></textarea>
+        </div>
+      </div>
+
+      <!-- Media Library Panel -->
+      <div id="panel-media" class="panel">
+        <div class="panel-header"><h2>Media Library</h2></div>
+        <div class="panel-desc">Upload and manage images used across the website. Click any image to copy its filename for use in page content.</div>
+        <div class="media-upload-zone" id="mediaDropZone">
+          <input type="file" id="mediaUpload" accept="image/*" multiple onchange="handleMediaUpload(this.files)">
+          <label for="mediaUpload" class="drop-label">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#7a8399" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+            <span>Click or drag images here to upload</span>
+            <small>Supports JPG, PNG, SVG, WebP</small>
+          </label>
+        </div>
+        <div id="mediaGrid" class="media-grid">
+          <div class="media-item" onclick="copyMediaName('logo.png')"><img src="logo.png" alt="logo"><span>logo.png</span></div>
+          <div class="media-item" onclick="copyMediaName('hero-main1.png')"><img src="hero-main1.png" alt="hero"><span>hero-main1.png</span></div>
+        </div>
+      </div>
+
+      <!-- Contact Info Panel -->
+      <div id="panel-contact" class="panel">
+        <div class="panel-header"><h2>Contact Information</h2><button onclick="applyContactChanges()" class="btn-apply">Apply to Website</button></div>
+        <div class="editor-grid">
+          <div class="editor-card">
+            <h3>Phone Numbers</h3>
+            <div class="form-group"><label>Primary Phone</label><input type="text" id="phone1" value="+91-9090 4747 77"></div>
+            <div class="form-group"><label>Secondary Phone</label><input type="text" id="phone2" value="+91-9090 4242 22"></div>
+            <div class="form-group"><label>Landline</label><input type="text" id="phone3" value="040-2789-9994"></div>
+            <div class="form-group"><label>Email</label><input type="email" id="contactEmail" value="enquiry@valmikigroup.com"></div>
+            <div class="form-group"><label>WhatsApp Number (with country code)</label><input type="text" id="whatsapp" value="919090474777"></div>
+          </div>
+          <div class="editor-card">
+            <h3>Branch Offices</h3>
+            <div class="form-group"><label>Branch 1 Name</label><input type="text" id="branch1Name" value="Secunderabad (Head Office)"></div>
+            <div class="form-group"><label>Branch 1 Address</label><textarea id="branch1Addr" rows="2">Valmiki Group, Secunderabad, Hyderabad, Telangana, India</textarea></div>
+            <hr>
+            <div class="form-group"><label>Branch 2 Name</label><input type="text" id="branch2Name" value="Somajiguda Branch"></div>
+            <div class="form-group"><label>Branch 2 Address</label><textarea id="branch2Addr" rows="2">Valmiki Group, Somajiguda, Hyderabad, Telangana, India</textarea></div>
+            <hr>
+            <div class="form-group"><label>Branch 3 Name</label><input type="text" id="branch3Name" value="Jubilee Hills Branch"></div>
+            <div class="form-group"><label>Branch 3 Address</label><textarea id="branch3Addr" rows="2">Valmiki Group, Jubilee Hills, Hyderabad, Telangana, India</textarea></div>
+          </div>
+          <div class="editor-card">
+            <h3>Social Media Links</h3>
+            <div class="form-group"><label>Facebook URL</label><input type="url" id="socialFb" placeholder="https://facebook.com/valmikigroup"></div>
+            <div class="form-group"><label>Instagram URL</label><input type="url" id="socialIg" placeholder="https://instagram.com/valmikigroup"></div>
+            <div class="form-group"><label>LinkedIn URL</label><input type="url" id="socialLi" placeholder="https://linkedin.com/company/valmikigroup"></div>
+            <div class="form-group"><label>YouTube URL</label><input type="url" id="socialYt" placeholder="https://youtube.com/valmikigroup"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEO Panel -->
+      <div id="panel-seo" class="panel">
+        <div class="panel-header"><h2>SEO Settings</h2><button onclick="applySeoChanges()" class="btn-apply">Apply to Website</button></div>
+        <div class="editor-grid">
+          <div class="editor-card">
+            <h3>Homepage SEO</h3>
+            <div class="form-group"><label>Page Title</label><input type="text" id="seoTitle" value="Valmiki Group | Premier Overseas Education & Immigration Consultants Since 2001"></div>
+            <div class="form-group"><label>Meta Description</label><textarea id="seoDesc" rows="3">Valmiki Group - Trusted overseas education consultants in Hyderabad. Study abroad in USA, UK, Canada, Australia. Expert visa assistance, IELTS coaching & immigration services since 2001.</textarea></div>
+            <div class="form-group"><label>Meta Keywords</label><textarea id="seoKeywords" rows="3">overseas education consultants Hyderabad, study abroad, USA student visa, Canada education, IELTS coaching, immigration consultants</textarea></div>
+          </div>
+          <div class="editor-card">
+            <h3>Open Graph</h3>
+            <div class="form-group"><label>OG Title</label><input type="text" id="ogTitle" value="Valmiki Group | Global Education & Immigration Experts"></div>
+            <div class="form-group"><label>OG Description</label><textarea id="ogDesc" rows="3">Transform your future with 24+ years of expertise in overseas education, immigration & test preparation.</textarea></div>
+            <div class="form-group"><label>Canonical URL</label><input type="url" id="canonicalUrl" value="https://www.valmikigroup.com"></div>
+          </div>
+          <div class="editor-card">
+            <h3>Analytics & Tracking</h3>
+            <div class="form-group"><label>Google Analytics ID</label><input type="text" id="gaId" placeholder="G-XXXXXXXXXX"></div>
+            <div class="form-group"><label>Google Tag Manager ID</label><input type="text" id="gtmId" placeholder="GTM-XXXXXXX"></div>
+            <div class="form-group"><label>Facebook Pixel ID</label><input type="text" id="fbPixel" placeholder="XXXXXXXXXXXXXXX"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settings Panel -->
+      <div id="panel-settings" class="panel">
+        <div class="panel-header"><h2>Settings</h2></div>
+        <div class="editor-grid">
+          <div class="editor-card">
+            <h3>Admin Credentials</h3>
+            <div class="form-group"><label>Username</label><input type="text" id="settingsUser" value="admin"></div>
+            <div class="form-group"><label>New Password</label><input type="password" id="settingsPass" placeholder="Enter new password"></div>
+            <div class="form-group"><label>Confirm Password</label><input type="password" id="settingsPassConfirm" placeholder="Confirm new password"></div>
+            <button onclick="updateCredentials()" class="btn-primary">Update Credentials</button>
+          </div>
+          <div class="editor-card">
+            <h3>Import / Export Data</h3>
+            <p style="font-size:14px;color:#7a8399;margin-bottom:16px;">Export all your CMS data as a JSON file for backup. Import a previously exported file to restore content.</p>
+            <button onclick="exportAllData()" class="btn-primary" style="margin-bottom:12px;width:100%;">Export All Data (JSON)</button>
+            <input type="file" id="importFile" accept=".json" onchange="importData(this)" style="display:none;">
+            <button onclick="document.getElementById('importFile').click()" class="btn-outline" style="width:100%;">Import Data (JSON)</button>
+          </div>
+          <div class="editor-card">
+            <h3>Reset</h3>
+            <p style="font-size:14px;color:#7a8399;margin-bottom:16px;">Reset all CMS data to defaults. This cannot be undone.</p>
+            <button onclick="if(confirm('Are you sure? This will reset ALL customizations.')){localStorage.clear();location.reload();}" class="btn-danger" style="width:100%;">Reset All Data</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /panel-container -->
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="admin.js"></script>
+</body>
+</html>
